@@ -1,0 +1,5681 @@
+basePath: /api/v1
+definitions:
+  analytics.CompletionPoint:
+    properties:
+      completed:
+        type: integer
+      completion_rate:
+        type: number
+      date:
+        type: string
+      total:
+        type: integer
+    type: object
+  analytics.CompletionRateResponse:
+    properties:
+      completion_rate:
+        type: number
+      data_points:
+        items:
+          $ref: '#/definitions/analytics.CompletionPoint'
+        type: array
+      period:
+        type: string
+    type: object
+  analytics.DelayPoint:
+    properties:
+      date:
+        type: string
+      delay_rate:
+        type: number
+      late_tasks:
+        type: integer
+      total_tasks:
+        type: integer
+    type: object
+  analytics.DelayTrendsResponse:
+    properties:
+      average_delay_days:
+        type: number
+      data_points:
+        items:
+          $ref: '#/definitions/analytics.DelayPoint'
+        type: array
+      period:
+        type: string
+      total_late_tasks:
+        type: integer
+    type: object
+  analytics.EmployeeRank:
+    properties:
+      completed_tasks:
+        type: integer
+      completion_rate:
+        type: number
+      on_time_rate:
+        type: number
+      rank:
+        type: integer
+      score:
+        type: number
+      total_tasks:
+        type: integer
+      unit_name:
+        type: string
+      user_id:
+        type: string
+      user_name:
+        type: string
+    type: object
+  analytics.EmployeeRankingResponse:
+    properties:
+      period:
+        type: string
+      rankings:
+        items:
+          $ref: '#/definitions/analytics.EmployeeRank'
+        type: array
+    type: object
+  analytics.MonthlyGrowth:
+    properties:
+      churn:
+        type: integer
+      growth_rate:
+        type: number
+      month:
+        type: string
+      new_companies:
+        type: integer
+    type: object
+  analytics.PlanRevenue:
+    properties:
+      count:
+        type: integer
+      plan:
+        type: string
+      revenue:
+        type: number
+    type: object
+  analytics.RevenueAnalysisResponse:
+    properties:
+      arr:
+        type: number
+      average_revenue_per_company:
+        type: number
+      churn_rate:
+        type: number
+      monthly_growth:
+        items:
+          $ref: '#/definitions/analytics.MonthlyGrowth'
+        type: array
+      mrr:
+        type: number
+      revenue_by_plan:
+        items:
+          $ref: '#/definitions/analytics.PlanRevenue'
+        type: array
+    type: object
+  analytics.UsageResponse:
+    properties:
+      company_id:
+        type: string
+      company_name:
+        type: string
+      storage_percent:
+        type: number
+      storage_used_mb:
+        type: integer
+      tasks_count:
+        type: integer
+      units_count:
+        type: integer
+      users_count:
+        type: integer
+    type: object
+  audit.AuditLogDetailResponse:
+    properties:
+      action:
+        type: string
+      company_id:
+        type: string
+      company_name:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      entity_id:
+        type: string
+      entity_type:
+        type: string
+      id:
+        type: string
+      ip_address:
+        type: string
+      new_data:
+        additionalProperties: true
+        type: object
+      old_data:
+        additionalProperties: true
+        type: object
+      user_agent:
+        type: string
+      user_email:
+        type: string
+      user_id:
+        type: string
+      user_name:
+        type: string
+    type: object
+  auth.FirstAccessRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      new_password:
+        minLength: 6
+        type: string
+      phone:
+        type: string
+      token:
+        type: string
+    required:
+    - email
+    - name
+    - new_password
+    - token
+    type: object
+  auth.FirstAccessResponse:
+    properties:
+      refresh_token:
+        type: string
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/domain.User'
+    type: object
+  auth.ForgotPINRequest:
+    properties:
+      email:
+        type: string
+    required:
+    - email
+    type: object
+  auth.ForgotPasswordRequest:
+    properties:
+      email:
+        type: string
+    required:
+    - email
+    type: object
+  auth.GuestLoginRequest:
+    properties:
+      name:
+        minLength: 3
+        type: string
+      unit_id:
+        type: string
+    required:
+    - name
+    - unit_id
+    type: object
+  auth.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        minLength: 6
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  auth.PINLoginRequest:
+    properties:
+      email:
+        type: string
+      pin:
+        type: string
+      unit_id:
+        type: string
+    required:
+    - email
+    - pin
+    - unit_id
+    type: object
+  auth.RefreshTokenRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  auth.RefreshTokenResponse:
+    properties:
+      refresh_token:
+        type: string
+      token:
+        type: string
+    type: object
+  auth.RegisterRequest:
+    properties:
+      email:
+        type: string
+      name:
+        minLength: 3
+        type: string
+      phone:
+        type: string
+      pin:
+        type: string
+      unit_id:
+        type: string
+    required:
+    - email
+    - name
+    - phone
+    - pin
+    - unit_id
+    type: object
+  auth.ResetPINRequest:
+    properties:
+      new_pin:
+        type: string
+      token:
+        type: string
+    required:
+    - new_pin
+    - token
+    type: object
+  auth.ResetPasswordRequest:
+    properties:
+      new_password:
+        minLength: 6
+        type: string
+      token:
+        type: string
+    required:
+    - new_password
+    - token
+    type: object
+  auth.VerifyPINTokenRequest:
+    properties:
+      token:
+        type: string
+    required:
+    - token
+    type: object
+  auth.VerifyTokenRequest:
+    properties:
+      token:
+        type: string
+    required:
+    - token
+    type: object
+  auth.VerifyTokenResponse:
+    properties:
+      claims: {}
+      user:
+        $ref: '#/definitions/domain.User'
+      valid:
+        type: boolean
+    type: object
+  backup.BackupDetailResponse:
+    properties:
+      collections:
+        items:
+          type: string
+        type: array
+      created_at:
+        type: string
+      download_url:
+        type: string
+      file_name:
+        type: string
+      id:
+        type: string
+      size_mb:
+        type: integer
+      status:
+        type: string
+      type:
+        type: string
+    type: object
+  backup.BackupResponse:
+    properties:
+      created_at:
+        type: string
+      file_name:
+        type: string
+      id:
+        type: string
+      size_mb:
+        type: integer
+      status:
+        type: string
+      type:
+        type: string
+    type: object
+  backup.CreateBackupRequest:
+    properties:
+      collections:
+        items:
+          type: string
+        type: array
+      type:
+        description: full, partial
+        type: string
+    required:
+    - type
+    type: object
+  backup.CreateBackupResponse:
+    properties:
+      id:
+        type: string
+      message:
+        type: string
+      status:
+        type: string
+    type: object
+  billing.BillingStatsResponse:
+    properties:
+      monthly_revenue:
+        items:
+          $ref: '#/definitions/billing.MonthlyRevenue'
+        type: array
+      overdue_invoices:
+        type: integer
+      paid_invoices:
+        type: integer
+      pending_invoices:
+        type: integer
+      pending_revenue:
+        type: number
+      total_invoices:
+        type: integer
+      total_revenue:
+        type: number
+    type: object
+  billing.InvoiceDetailResponse:
+    properties:
+      amount:
+        type: number
+      company_id:
+        type: string
+      company_name:
+        type: string
+      created_at:
+        type: string
+      due_date:
+        type: string
+      id:
+        type: string
+      invoice_number:
+        type: string
+      items:
+        items:
+          $ref: '#/definitions/billing.InvoiceItem'
+        type: array
+      notes:
+        type: string
+      paid_at:
+        type: string
+      payment_method:
+        type: string
+      status:
+        type: string
+      tax:
+        type: number
+      total:
+        type: number
+    type: object
+  billing.InvoiceItem:
+    properties:
+      description:
+        type: string
+      quantity:
+        type: integer
+      total:
+        type: number
+      unit_price:
+        type: number
+    type: object
+  billing.MonthlyRevenue:
+    properties:
+      count:
+        type: integer
+      month:
+        type: string
+      revenue:
+        type: number
+    type: object
+  calendar.CalendarDayResponse:
+    properties:
+      count:
+        type: integer
+      date:
+        type: string
+      tasks:
+        items:
+          $ref: '#/definitions/calendar.TaskItem'
+        type: array
+    type: object
+  calendar.TaskItem:
+    properties:
+      assigned_to:
+        type: string
+      due_time:
+        type: string
+      id:
+        type: string
+      is_overdue:
+        type: boolean
+      priority:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+      unit_name:
+        type: string
+    type: object
+  companies.Address:
+    properties:
+      city:
+        type: string
+      complement:
+        type: string
+      district:
+        type: string
+      number:
+        type: string
+      state:
+        type: string
+      street:
+        type: string
+      zip_code:
+        type: string
+    type: object
+  companies.BillingContact:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+    type: object
+  companies.CompanyDetailResponse:
+    properties:
+      address:
+        $ref: '#/definitions/companies.Address'
+      billing_contact:
+        $ref: '#/definitions/companies.BillingContact'
+      billing_day:
+        type: integer
+      cnpj:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      features:
+        items:
+          type: string
+        type: array
+      id:
+        type: string
+      limits:
+        $ref: '#/definitions/companies.CompanyLimits'
+      monthly_price:
+        type: number
+      name:
+        type: string
+      payment_method:
+        $ref: '#/definitions/companies.PaymentMethod'
+      phone:
+        type: string
+      plan:
+        type: string
+      status:
+        type: string
+      subscription_end:
+        type: string
+      subscription_start:
+        type: string
+      tasks_count:
+        type: integer
+      units_count:
+        type: integer
+      updated_at:
+        type: string
+      usage:
+        $ref: '#/definitions/companies.CompanyUsage'
+      users_count:
+        type: integer
+    type: object
+  companies.CompanyLimits:
+    properties:
+      max_storage_mb:
+        description: in MB
+        type: integer
+      max_tasks:
+        type: integer
+      max_units:
+        type: integer
+      max_users:
+        type: integer
+    type: object
+  companies.CompanyResponse:
+    properties:
+      cnpj:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      monthly_price:
+        type: number
+      name:
+        type: string
+      phone:
+        type: string
+      plan:
+        type: string
+      status:
+        type: string
+      units_count:
+        type: integer
+      users_count:
+        type: integer
+    type: object
+  companies.CompanyUsage:
+    properties:
+      current_storage_mb:
+        description: in MB
+        type: integer
+      current_tasks:
+        type: integer
+      current_units:
+        type: integer
+      current_users:
+        type: integer
+    type: object
+  companies.CreateCompanyRequest:
+    properties:
+      address:
+        $ref: '#/definitions/companies.Address'
+      billing_contact:
+        $ref: '#/definitions/companies.BillingContact'
+      billing_day:
+        maximum: 31
+        minimum: 1
+        type: integer
+      cnpj:
+        type: string
+      email:
+        type: string
+      features:
+        items:
+          type: string
+        type: array
+      limits:
+        $ref: '#/definitions/companies.CompanyLimits'
+      monthly_price:
+        type: number
+      name:
+        type: string
+      payment_method:
+        $ref: '#/definitions/companies.PaymentMethod'
+      phone:
+        type: string
+      plan:
+        type: string
+      status:
+        type: string
+      subscription_start:
+        type: string
+    required:
+    - address
+    - billing_day
+    - cnpj
+    - email
+    - limits
+    - monthly_price
+    - name
+    - phone
+    - plan
+    type: object
+  companies.PaymentMethod:
+    properties:
+      card_brand:
+        type: string
+      last_digits:
+        type: string
+      type:
+        description: credit_card, boleto, pix
+        type: string
+    type: object
+  companies.UpdateCompanyRequest:
+    properties:
+      address:
+        $ref: '#/definitions/companies.Address'
+      billing_contact:
+        $ref: '#/definitions/companies.BillingContact'
+      billing_day:
+        type: integer
+      cnpj:
+        type: string
+      email:
+        type: string
+      features:
+        items:
+          type: string
+        type: array
+      limits:
+        $ref: '#/definitions/companies.CompanyLimits'
+      monthly_price:
+        type: number
+      name:
+        type: string
+      payment_method:
+        $ref: '#/definitions/companies.PaymentMethod'
+      phone:
+        type: string
+      plan:
+        type: string
+      status:
+        type: string
+      subscription_end:
+        type: string
+      subscription_start:
+        type: string
+    type: object
+  dashboard.CompanyPlanStats:
+    properties:
+      count:
+        type: integer
+      plan:
+        type: string
+    type: object
+  dashboard.CompanyStatusStats:
+    properties:
+      count:
+        type: integer
+      status:
+        type: string
+    type: object
+  dashboard.DashboardStatsResponse:
+    properties:
+      active_companies:
+        type: integer
+      active_users:
+        type: integer
+      companies_by_plan:
+        items:
+          $ref: '#/definitions/dashboard.CompanyPlanStats'
+        type: array
+      companies_by_status:
+        items:
+          $ref: '#/definitions/dashboard.CompanyStatusStats'
+        type: array
+      inactive_companies:
+        type: integer
+      mrr:
+        description: Monthly Recurring Revenue
+        type: number
+      new_companies_month:
+        type: integer
+      new_users_month:
+        type: integer
+      revenue_by_month:
+        items:
+          $ref: '#/definitions/dashboard.MonthlyRevenue'
+        type: array
+      system_health:
+        $ref: '#/definitions/dashboard.SystemHealth'
+      top_companies:
+        items:
+          $ref: '#/definitions/dashboard.TopCompany'
+        type: array
+      total_companies:
+        type: integer
+      total_revenue:
+        type: number
+      total_users:
+        type: integer
+    type: object
+  dashboard.MonthlyRevenue:
+    properties:
+      count:
+        type: integer
+      month:
+        type: string
+      revenue:
+        type: number
+    type: object
+  dashboard.RecentActivity:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      task_title:
+        type: string
+      type:
+        description: task_completed, task_created, extension_requested
+        type: string
+      user_name:
+        type: string
+    type: object
+  dashboard.StatsResponse:
+    properties:
+      active_tasks:
+        type: integer
+      completed_tasks:
+        type: integer
+      completion_rate:
+        type: number
+      overdue_tasks:
+        type: integer
+      pending_extensions:
+        type: integer
+      pending_tasks:
+        type: integer
+      recent_activity:
+        items:
+          $ref: '#/definitions/dashboard.RecentActivity'
+        type: array
+      tasks_by_priority:
+        items:
+          $ref: '#/definitions/dashboard.TaskPriorityCount'
+        type: array
+      tasks_by_status:
+        items:
+          $ref: '#/definitions/dashboard.TaskStatusCount'
+        type: array
+      total_employees:
+        type: integer
+      total_tasks:
+        type: integer
+      total_units:
+        type: integer
+    type: object
+  dashboard.SystemHealth:
+    properties:
+      api_status:
+        type: string
+      database_status:
+        type: string
+      last_backup:
+        type: string
+      storage_used_mb:
+        type: integer
+    type: object
+  dashboard.TaskPriorityCount:
+    properties:
+      count:
+        type: integer
+      priority:
+        type: string
+    type: object
+  dashboard.TaskStatusCount:
+    properties:
+      count:
+        type: integer
+      status:
+        type: string
+    type: object
+  dashboard.TopCompany:
+    properties:
+      company_id:
+        type: string
+      company_name:
+        type: string
+      plan:
+        type: string
+      revenue:
+        type: number
+      users:
+        type: integer
+    type: object
+  domain.User:
+    properties:
+      avatar:
+        type: string
+      company_id:
+        description: Relacionamentos (usando ObjectID)
+        type: string
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      is_guest:
+        type: boolean
+      last_login_at:
+        description: Metadata
+        type: string
+      name:
+        description: Dados básicos
+        type: string
+      phone:
+        type: string
+      role:
+        description: Role e status
+        type: string
+      status:
+        description: active, inactive, suspended
+        type: string
+      unit_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  internal_modules_admin_analytics.OverviewResponse:
+    properties:
+      active_users:
+        type: integer
+      arr:
+        type: number
+      churn_rate:
+        type: number
+      growth_rate:
+        type: number
+      mrr:
+        type: number
+      total_companies:
+        type: integer
+    type: object
+  internal_modules_auth.LoginResponse:
+    properties:
+      refresh_token:
+        type: string
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/domain.User'
+    type: object
+  internal_modules_employee_auth.LoginResponse:
+    properties:
+      token:
+        type: string
+      user: {}
+    type: object
+  internal_modules_employee_profile.ProfileResponse:
+    properties:
+      avatar:
+        type: string
+      company_id:
+        type: string
+      created_at: {}
+      email:
+        type: string
+      id:
+        type: string
+      is_guest:
+        type: boolean
+      last_login_at: {}
+      name:
+        type: string
+      phone:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+      unit_id:
+        type: string
+      unit_name:
+        type: string
+    type: object
+  internal_modules_employee_profile.UpdateProfileRequest:
+    properties:
+      avatar:
+        type: string
+      name:
+        minLength: 3
+        type: string
+      phone:
+        type: string
+    type: object
+  internal_modules_employee_tasks.TaskDetailResponse:
+    properties:
+      assigned_to_id:
+        type: string
+      category:
+        type: string
+      completed_at:
+        type: string
+      created_at:
+        type: string
+      days_interval:
+        type: integer
+      description:
+        type: string
+      due_date:
+        type: string
+      due_time:
+        type: string
+      execution:
+        $ref: '#/definitions/internal_modules_employee_tasks.TaskExecutionResponse'
+      execution_status:
+        description: pending, completed
+        type: string
+      id:
+        type: string
+      is_overdue:
+        type: boolean
+      is_recurring:
+        type: boolean
+      occurrence_type:
+        type: string
+      priority:
+        type: string
+      require_note:
+        type: boolean
+      require_photo:
+        type: boolean
+      status:
+        type: string
+      title:
+        type: string
+    type: object
+  internal_modules_employee_tasks.TaskExecutionResponse:
+    properties:
+      completed_at:
+        type: string
+      extension_new_date:
+        type: string
+      extension_reason:
+        type: string
+      extension_requested:
+        type: boolean
+      extension_status:
+        type: string
+      id:
+        type: string
+      note:
+        type: string
+      photo_count:
+        type: integer
+      photos:
+        items:
+          $ref: '#/definitions/internal_modules_employee_tasks.TaskPhotoResponse'
+        type: array
+      status:
+        type: string
+    type: object
+  internal_modules_employee_tasks.TaskPhotoResponse:
+    properties:
+      created_at:
+        type: string
+      file_name:
+        type: string
+      file_size:
+        type: integer
+      id:
+        type: string
+      url:
+        type: string
+    type: object
+  internal_modules_manager_analytics.OverviewResponse:
+    properties:
+      active_employees:
+        type: integer
+      average_tasks_per_day:
+        type: number
+      completed_tasks:
+        type: integer
+      completion_rate:
+        type: number
+      overdue_tasks:
+        type: integer
+      pending_tasks:
+        type: integer
+      total_employees:
+        type: integer
+      total_tasks:
+        type: integer
+    type: object
+  internal_modules_manager_profile.ProfileResponse:
+    properties:
+      avatar:
+        type: string
+      company_id:
+        type: string
+      company_name:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      last_login_at:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+      unit_id:
+        type: string
+      unit_name:
+        type: string
+    type: object
+  internal_modules_manager_profile.UpdateProfileRequest:
+    properties:
+      avatar:
+        type: string
+      name:
+        minLength: 3
+        type: string
+      phone:
+        type: string
+    type: object
+  internal_modules_manager_tasks.TaskDetailResponse:
+    properties:
+      assigned_to_id:
+        type: string
+      assigned_to_name:
+        type: string
+      category:
+        type: string
+      created_at:
+        type: string
+      days_interval:
+        type: integer
+      description:
+        type: string
+      due_date:
+        type: string
+      due_time:
+        type: string
+      executions:
+        items:
+          $ref: '#/definitions/internal_modules_manager_tasks.TaskExecutionResponse'
+        type: array
+      id:
+        type: string
+      is_overdue:
+        type: boolean
+      is_recurring:
+        type: boolean
+      occurrence_type:
+        type: string
+      priority:
+        type: string
+      require_note:
+        type: boolean
+      require_photo:
+        type: boolean
+      status:
+        type: string
+      title:
+        type: string
+      unit_id:
+        type: string
+      unit_name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  internal_modules_manager_tasks.TaskExecutionResponse:
+    properties:
+      completed_at:
+        type: string
+      completed_by_id:
+        type: string
+      completed_by_name:
+        type: string
+      created_at:
+        type: string
+      extension_new_date:
+        type: string
+      extension_reason:
+        type: string
+      extension_requested:
+        type: boolean
+      extension_reviewed_at:
+        type: string
+      extension_status:
+        type: string
+      id:
+        type: string
+      note:
+        type: string
+      photo_count:
+        type: integer
+      status:
+        type: string
+    type: object
+  internal_modules_manager_tasks.TaskPhotoResponse:
+    properties:
+      created_at:
+        type: string
+      file_name:
+        type: string
+      file_size:
+        type: integer
+      id:
+        type: string
+      url:
+        type: string
+    type: object
+  internal_modules_manager_tasks.TaskResponse:
+    properties:
+      assigned_to_id:
+        type: string
+      assigned_to_name:
+        type: string
+      category:
+        type: string
+      created_at:
+        type: string
+      days_interval:
+        type: integer
+      description:
+        type: string
+      due_date:
+        type: string
+      due_time:
+        type: string
+      id:
+        type: string
+      is_overdue:
+        type: boolean
+      is_recurring:
+        type: boolean
+      occurrence_type:
+        type: string
+      priority:
+        type: string
+      require_note:
+        type: boolean
+      require_photo:
+        type: boolean
+      status:
+        type: string
+      title:
+        type: string
+      unit_id:
+        type: string
+      unit_name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  profile.ChangePINRequest:
+    properties:
+      current_pin:
+        type: string
+      new_pin:
+        type: string
+    required:
+    - current_pin
+    - new_pin
+    type: object
+  profile.ChangePasswordRequest:
+    properties:
+      confirm_password:
+        minLength: 6
+        type: string
+      current_password:
+        minLength: 6
+        type: string
+      new_password:
+        minLength: 6
+        type: string
+    required:
+    - confirm_password
+    - current_password
+    - new_password
+    type: object
+  profile.SettingsResponse:
+    properties:
+      language:
+        type: string
+      notifications:
+        properties:
+          email:
+            type: boolean
+          push:
+            type: boolean
+          sms:
+            type: boolean
+        type: object
+      theme:
+        type: string
+      timezone:
+        type: string
+    type: object
+  profile.UpdateSettingsRequest:
+    properties:
+      language:
+        type: string
+      notifications_email:
+        type: boolean
+      notifications_push:
+        type: boolean
+      notifications_sms:
+        type: boolean
+      theme:
+        type: string
+      timezone:
+        type: string
+    type: object
+  reports.ComplianceReportResponse:
+    properties:
+      compliance_rate:
+        type: number
+      late_tasks:
+        type: integer
+      on_time_tasks:
+        type: integer
+      period:
+        type: string
+      photo_compliance_rate:
+        type: number
+      total_tasks:
+        type: integer
+      with_photo_provided:
+        type: integer
+      with_photo_required:
+        type: integer
+    type: object
+  reports.ExportRequest:
+    properties:
+      end_date:
+        type: string
+      format:
+        enum:
+        - pdf
+        - excel
+        type: string
+      report_type:
+        enum:
+        - tasks
+        - compliance
+        type: string
+      start_date:
+        type: string
+      unit_id:
+        type: string
+    required:
+    - format
+    - report_type
+    type: object
+  reports.ExportResponse:
+    properties:
+      created_at:
+        type: string
+      export_id:
+        type: string
+      format:
+        type: string
+      url:
+        type: string
+    type: object
+  reports.PerformerSummary:
+    properties:
+      completed:
+        type: integer
+      completion_rate:
+        type: number
+      user_id:
+        type: string
+      user_name:
+        type: string
+    type: object
+  reports.PriorityCount:
+    properties:
+      count:
+        type: integer
+      priority:
+        type: string
+    type: object
+  reports.StatusCount:
+    properties:
+      count:
+        type: integer
+      status:
+        type: string
+    type: object
+  reports.TasksReportResponse:
+    properties:
+      by_priority:
+        items:
+          $ref: '#/definitions/reports.PriorityCount'
+        type: array
+      by_status:
+        items:
+          $ref: '#/definitions/reports.StatusCount'
+        type: array
+      by_unit:
+        items:
+          $ref: '#/definitions/reports.UnitCount'
+        type: array
+      completed_tasks:
+        type: integer
+      completion_rate:
+        type: number
+      late_tasks:
+        type: integer
+      overdue_tasks:
+        type: integer
+      pending_tasks:
+        type: integer
+      period:
+        type: string
+      top_performers:
+        items:
+          $ref: '#/definitions/reports.PerformerSummary'
+        type: array
+      total_tasks:
+        type: integer
+    type: object
+  reports.UnitCount:
+    properties:
+      count:
+        type: integer
+      unit_id:
+        type: string
+      unit_name:
+        type: string
+    type: object
+  settings.APIKeysSettings:
+    properties:
+      aws_access_key:
+        type: string
+      aws_secret_key:
+        type: string
+      google_maps_key:
+        type: string
+      s3_bucket:
+        type: string
+      stripe_public_key:
+        type: string
+      stripe_secret_key:
+        type: string
+    type: object
+  settings.GlobalSettingsResponse:
+    properties:
+      api_keys:
+        $ref: '#/definitions/settings.APIKeysSettings'
+      limits:
+        $ref: '#/definitions/settings.LimitsSettings'
+      maintenance:
+        $ref: '#/definitions/settings.MaintenanceSettings'
+      smtp:
+        $ref: '#/definitions/settings.SMTPSettings'
+    type: object
+  settings.LimitsSettings:
+    properties:
+      default_max_storage_mb:
+        type: integer
+      default_max_tasks:
+        type: integer
+      default_max_units:
+        type: integer
+      default_max_users:
+        type: integer
+    type: object
+  settings.MaintenanceSettings:
+    properties:
+      enabled:
+        type: boolean
+      message:
+        type: string
+    type: object
+  settings.SMTPSettings:
+    properties:
+      enabled:
+        type: boolean
+      from_email:
+        type: string
+      from_name:
+        type: string
+      host:
+        type: string
+      password:
+        type: string
+      port:
+        type: integer
+      username:
+        type: string
+    type: object
+  settings.UpdateAPIKeysRequest:
+    properties:
+      aws_access_key:
+        type: string
+      aws_secret_key:
+        type: string
+      google_maps_key:
+        type: string
+      s3_bucket:
+        type: string
+      stripe_public_key:
+        type: string
+      stripe_secret_key:
+        type: string
+    type: object
+  settings.UpdateLimitsRequest:
+    properties:
+      default_max_storage_mb:
+        type: integer
+      default_max_tasks:
+        type: integer
+      default_max_units:
+        type: integer
+      default_max_users:
+        type: integer
+    required:
+    - default_max_storage_mb
+    - default_max_tasks
+    - default_max_units
+    - default_max_users
+    type: object
+  settings.UpdateMaintenanceRequest:
+    properties:
+      enabled:
+        type: boolean
+      message:
+        type: string
+    type: object
+  settings.UpdateSMTPRequest:
+    properties:
+      enabled:
+        type: boolean
+      from_email:
+        type: string
+      from_name:
+        type: string
+      host:
+        type: string
+      password:
+        type: string
+      port:
+        type: integer
+      username:
+        type: string
+    required:
+    - from_email
+    - from_name
+    - host
+    - port
+    - username
+    type: object
+  support.ReplyTicketRequest:
+    properties:
+      message:
+        type: string
+    required:
+    - message
+    type: object
+  support.TicketDetailResponse:
+    properties:
+      company_id:
+        type: string
+      company_name:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      priority:
+        type: string
+      replies:
+        items:
+          $ref: '#/definitions/support.TicketReply'
+        type: array
+      status:
+        type: string
+      subject:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  support.TicketReply:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      is_admin:
+        type: boolean
+      message:
+        type: string
+      user_id:
+        type: string
+      user_name:
+        type: string
+    type: object
+  support.UpdateTicketRequest:
+    properties:
+      priority:
+        type: string
+      status:
+        type: string
+    type: object
+  tasks.CompleteTaskRequest:
+    properties:
+      note:
+        type: string
+    type: object
+  tasks.CreateTaskRequest:
+    properties:
+      assigned_to_id:
+        type: string
+      category:
+        type: string
+      days_interval:
+        type: integer
+      description:
+        type: string
+      due_date:
+        type: string
+      due_time:
+        type: string
+      is_recurring:
+        type: boolean
+      occurrence_type:
+        enum:
+        - date
+        - days
+        type: string
+      priority:
+        enum:
+        - low
+        - medium
+        - high
+        - urgent
+        type: string
+      require_note:
+        type: boolean
+      require_photo:
+        type: boolean
+      title:
+        minLength: 3
+        type: string
+      unit_id:
+        type: string
+    required:
+    - occurrence_type
+    - priority
+    - title
+    - unit_id
+    type: object
+  tasks.ExtendTaskRequest:
+    properties:
+      new_date:
+        type: string
+      reason:
+        minLength: 10
+        type: string
+    required:
+    - new_date
+    - reason
+    type: object
+  tasks.ExtensionRequestResponse:
+    properties:
+      current_due_date:
+        type: string
+      id:
+        type: string
+      new_due_date:
+        type: string
+      reason:
+        type: string
+      requested_at:
+        type: string
+      requested_by_id:
+        type: string
+      requested_by_name:
+        type: string
+      status:
+        type: string
+      task_id:
+        type: string
+      task_title:
+        type: string
+    type: object
+  tasks.ReviewExtensionRequest:
+    properties:
+      action:
+        enum:
+        - approve
+        - reject
+        type: string
+      note:
+        type: string
+    required:
+    - action
+    type: object
+  tasks.SendReminderRequest:
+    properties:
+      message:
+        minLength: 10
+        type: string
+    required:
+    - message
+    type: object
+  tasks.TimelineResponse:
+    properties:
+      completed_at:
+        type: string
+      completed_by_name:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      note:
+        type: string
+      photo_count:
+        type: integer
+      status:
+        type: string
+    type: object
+  tasks.UpdateTaskRequest:
+    properties:
+      assigned_to_id:
+        type: string
+      category:
+        type: string
+      days_interval:
+        type: integer
+      description:
+        type: string
+      due_date:
+        type: string
+      due_time:
+        type: string
+      is_recurring:
+        type: boolean
+      occurrence_type:
+        enum:
+        - date
+        - days
+        type: string
+      priority:
+        enum:
+        - low
+        - medium
+        - high
+        - urgent
+        type: string
+      require_note:
+        type: boolean
+      require_photo:
+        type: boolean
+      status:
+        enum:
+        - active
+        - completed
+        - cancelled
+        type: string
+      title:
+        minLength: 3
+        type: string
+      unit_id:
+        type: string
+    type: object
+  tasks.UploadPhotoRequest:
+    properties:
+      base64_data:
+        type: string
+      file_name:
+        type: string
+    required:
+    - base64_data
+    - file_name
+    type: object
+  team.CreateReviewRequest:
+    properties:
+      comment:
+        minLength: 10
+        type: string
+      period:
+        description: weekly, monthly, quarterly
+        type: string
+      rating:
+        maximum: 5
+        minimum: 1
+        type: integer
+      user_id:
+        type: string
+    required:
+    - comment
+    - rating
+    - user_id
+    type: object
+  team.PerformanceResponse:
+    properties:
+      average_completion_time_hours:
+        type: number
+      completed_tasks:
+        type: integer
+      completion_rate:
+        type: number
+      last_completed_task:
+        type: string
+      late_tasks:
+        type: integer
+      on_time_rate:
+        type: number
+      pending_tasks:
+        type: integer
+      recent_tasks:
+        items:
+          $ref: '#/definitions/team.RecentTaskItem'
+        type: array
+      total_tasks:
+        type: integer
+      user_id:
+        type: string
+      user_name:
+        type: string
+    type: object
+  team.RecentTaskItem:
+    properties:
+      completed_at:
+        type: string
+      id:
+        type: string
+      priority:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+    type: object
+  units.Address:
+    properties:
+      city:
+        type: string
+      complement:
+        type: string
+      district:
+        type: string
+      latitude:
+        type: number
+      longitude:
+        type: number
+      number:
+        type: string
+      state:
+        type: string
+      street:
+        type: string
+      zip_code:
+        type: string
+    type: object
+  units.Contact:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+    type: object
+  units.CreateUnitRequest:
+    properties:
+      address:
+        $ref: '#/definitions/units.Address'
+      code:
+        type: string
+      company_id:
+        type: string
+      contact:
+        $ref: '#/definitions/units.Contact'
+      name:
+        type: string
+      status:
+        type: string
+      type:
+        type: string
+    required:
+    - address
+    - code
+    - company_id
+    - name
+    - type
+    type: object
+  units.UnitDetailResponse:
+    properties:
+      address:
+        $ref: '#/definitions/units.Address'
+      code:
+        type: string
+      company_id:
+        type: string
+      company_name:
+        type: string
+      contact:
+        $ref: '#/definitions/units.Contact'
+      created_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      status:
+        type: string
+      tasks_count:
+        type: integer
+      type:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  units.UnitResponse:
+    properties:
+      address:
+        $ref: '#/definitions/units.Address'
+      code:
+        type: string
+      company_id:
+        type: string
+      company_name:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      status:
+        type: string
+      tasks_count:
+        type: integer
+      type:
+        type: string
+    type: object
+  units.UpdateUnitRequest:
+    properties:
+      address:
+        $ref: '#/definitions/units.Address'
+      code:
+        type: string
+      contact:
+        $ref: '#/definitions/units.Contact'
+      name:
+        type: string
+      status:
+        type: string
+      type:
+        type: string
+    type: object
+  users.CreateUserRequest:
+    properties:
+      company_id:
+        type: string
+      email:
+        type: string
+      name:
+        type: string
+      password:
+        minLength: 6
+        type: string
+      permissions:
+        items:
+          type: string
+        type: array
+      phone:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+    required:
+    - company_id
+    - email
+    - name
+    - password
+    - role
+    type: object
+  users.UpdatePermissionsRequest:
+    properties:
+      permissions:
+        items:
+          type: string
+        type: array
+      role:
+        type: string
+    required:
+    - role
+    type: object
+  users.UpdateUserRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+    type: object
+  users.UserDetailResponse:
+    properties:
+      company_id:
+        type: string
+      company_name:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      last_login:
+        type: string
+      login_count:
+        type: integer
+      name:
+        type: string
+      permissions:
+        items:
+          type: string
+        type: array
+      phone:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  users.UserResponse:
+    properties:
+      company_id:
+        type: string
+      company_name:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      last_login:
+        type: string
+      name:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+    type: object
+  utils.ErrorResponse:
+    properties:
+      details: {}
+      error:
+        type: string
+      success:
+        type: boolean
+    type: object
+  utils.PaginationResponse:
+    properties:
+      data: {}
+      meta:
+        properties:
+          current_page:
+            type: integer
+          per_page:
+            type: integer
+          total:
+            type: integer
+          total_pages:
+            type: integer
+        type: object
+      success:
+        type: boolean
+    type: object
+  utils.SuccessResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@prazzo.com.br
+    name: Prazzo Support
+    url: http://www.prazzo.com.br/support
+  description: API para gestao de tarefas e prazos empresariais
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Prazzo API
+  version: "1.0"
+paths:
+  /api/v1/admin/analytics/overview:
+    get:
+      consumes:
+      - application/json
+      description: Retorna overview do sistema (MRR, churn, usuarios ativos)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_admin_analytics.OverviewResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Overview SaaS
+      tags:
+      - Admin Analytics
+  /api/v1/admin/analytics/revenue:
+    get:
+      consumes:
+      - application/json
+      description: Retorna analise completa de receita (MRR, ARR, churn)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/analytics.RevenueAnalysisResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Analise de receita
+      tags:
+      - Admin Analytics
+  /api/v1/admin/analytics/usage:
+    get:
+      consumes:
+      - application/json
+      description: Retorna uso de recursos por empresa
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/analytics.UsageResponse'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Uso por empresa
+      tags:
+      - Admin Analytics
+  /api/v1/admin/audit-logs:
+    get:
+      consumes:
+      - application/json
+      description: Lista todos os logs de auditoria com filtros
+      parameters:
+      - description: User ID filter
+        in: query
+        name: user_id
+        type: string
+      - description: Action filter
+        in: query
+        name: action
+        type: string
+      - description: Entity type filter
+        in: query
+        name: entity_type
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Listar logs de auditoria
+      tags:
+      - Admin Audit
+  /api/v1/admin/audit-logs/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Retorna detalhes completos de um log de auditoria
+      parameters:
+      - description: Audit Log ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/audit.AuditLogDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Detalhes de um log de auditoria
+      tags:
+      - Admin Audit
+  /api/v1/admin/backup/create:
+    post:
+      consumes:
+      - application/json
+      description: Cria um backup do banco de dados
+      parameters:
+      - description: Backup configuration
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/backup.CreateBackupRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/backup.CreateBackupResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Criar backup manual
+      tags:
+      - Admin Backup
+  /api/v1/admin/backup/download/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Faz download de um arquivo de backup
+      parameters:
+      - description: Backup ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/backup.BackupDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Download de backup
+      tags:
+      - Admin Backup
+  /api/v1/admin/backup/list:
+    get:
+      consumes:
+      - application/json
+      description: Lista todos os backups disponiveis
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/backup.BackupResponse'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Listar backups
+      tags:
+      - Admin Backup
+  /api/v1/admin/backup/restore/{id}:
+    post:
+      consumes:
+      - application/json
+      description: Restaura o banco de dados a partir de um backup
+      parameters:
+      - description: Backup ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Restaurar backup
+      tags:
+      - Admin Backup
+  /api/v1/admin/billing/invoices:
+    get:
+      consumes:
+      - application/json
+      description: Lista todas as invoices com filtros
+      parameters:
+      - description: Company ID filter
+        in: query
+        name: company_id
+        type: string
+      - description: Status filter
+        in: query
+        name: status
+        type: string
+      - description: Month filter
+        in: query
+        name: month
+        type: integer
+      - description: Year filter
+        in: query
+        name: year
+        type: integer
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Listar invoices
+      tags:
+      - Admin Billing
+  /api/v1/admin/billing/invoices/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Retorna detalhes completos de uma invoice
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/billing.InvoiceDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Detalhes de uma invoice
+      tags:
+      - Admin Billing
+  /api/v1/admin/billing/invoices/{id}/send:
+    post:
+      consumes:
+      - application/json
+      description: Envia invoice para o email da empresa
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Enviar invoice por email
+      tags:
+      - Admin Billing
+  /api/v1/admin/billing/stats:
+    get:
+      consumes:
+      - application/json
+      description: Retorna estatisticas de faturamento do sistema
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/billing.BillingStatsResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Estatisticas de faturamento
+      tags:
+      - Admin Billing
+  /api/v1/admin/companies:
+    get:
+      consumes:
+      - application/json
+      description: Lista todas as empresas com filtros
+      parameters:
+      - description: Status filter (active, inactive, suspended)
+        in: query
+        name: status
+        type: string
+      - description: Plan filter
+        in: query
+        name: plan
+        type: string
+      - description: Search by name, CNPJ, or email
+        in: query
+        name: search
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Listar empresas
+      tags:
+      - Admin Companies
+    post:
+      consumes:
+      - application/json
+      description: Cria uma nova empresa
+      parameters:
+      - description: Company data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/companies.CreateCompanyRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/companies.CompanyResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Criar empresa
+      tags:
+      - Admin Companies
+  /api/v1/admin/companies/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deleta uma empresa (soft delete)
+      parameters:
+      - description: Company ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Deletar empresa
+      tags:
+      - Admin Companies
+    get:
+      consumes:
+      - application/json
+      description: Retorna detalhes completos de uma empresa
+      parameters:
+      - description: Company ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/companies.CompanyDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Detalhes de uma empresa
+      tags:
+      - Admin Companies
+    put:
+      consumes:
+      - application/json
+      description: Atualiza uma empresa existente
+      parameters:
+      - description: Company ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Company data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/companies.UpdateCompanyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Editar empresa
+      tags:
+      - Admin Companies
+  /api/v1/admin/dashboard/stats:
+    get:
+      consumes:
+      - application/json
+      description: Retorna estatisticas globais do sistema (empresas, usuarios, receita)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dashboard.DashboardStatsResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Estatisticas SaaS
+      tags:
+      - Admin Dashboard
+  /api/v1/admin/settings/api-keys:
+    put:
+      consumes:
+      - application/json
+      description: Atualiza chaves de APIs externas
+      parameters:
+      - description: API Keys
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/settings.UpdateAPIKeysRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Configurar API Keys
+      tags:
+      - Admin Settings
+  /api/v1/admin/settings/global:
+    get:
+      consumes:
+      - application/json
+      description: Retorna todas as configuracoes do sistema
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/settings.GlobalSettingsResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Obter configuracoes globais
+      tags:
+      - Admin Settings
+  /api/v1/admin/settings/limits:
+    put:
+      consumes:
+      - application/json
+      description: Atualiza limites padroes para novas empresas
+      parameters:
+      - description: Limits
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/settings.UpdateLimitsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Configurar limites
+      tags:
+      - Admin Settings
+  /api/v1/admin/settings/maintenance:
+    put:
+      consumes:
+      - application/json
+      description: Ativa/desativa modo de manutencao
+      parameters:
+      - description: Maintenance settings
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/settings.UpdateMaintenanceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Configurar modo manutencao
+      tags:
+      - Admin Settings
+  /api/v1/admin/settings/smtp:
+    put:
+      consumes:
+      - application/json
+      description: Atualiza configuracoes de email
+      parameters:
+      - description: SMTP settings
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/settings.UpdateSMTPRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Configurar SMTP
+      tags:
+      - Admin Settings
+  /api/v1/admin/support/tickets:
+    get:
+      consumes:
+      - application/json
+      description: Lista todos os tickets com filtros
+      parameters:
+      - description: Status filter
+        in: query
+        name: status
+        type: string
+      - description: Priority filter
+        in: query
+        name: priority
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Listar tickets de suporte
+      tags:
+      - Admin Support
+  /api/v1/admin/support/tickets/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Retorna detalhes completos de um ticket
+      parameters:
+      - description: Ticket ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/support.TicketDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Detalhes de um ticket
+      tags:
+      - Admin Support
+    put:
+      consumes:
+      - application/json
+      description: Atualiza status/prioridade de um ticket
+      parameters:
+      - description: Ticket ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Ticket data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/support.UpdateTicketRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Atualizar ticket
+      tags:
+      - Admin Support
+  /api/v1/admin/support/tickets/{id}/reply:
+    post:
+      consumes:
+      - application/json
+      description: Adiciona uma resposta ao ticket
+      parameters:
+      - description: Ticket ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Reply data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/support.ReplyTicketRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Responder ticket
+      tags:
+      - Admin Support
+  /api/v1/admin/units:
+    get:
+      consumes:
+      - application/json
+      description: Lista todas as unidades com filtros
+      parameters:
+      - description: Company ID filter
+        in: query
+        name: company_id
+        type: string
+      - description: Status filter
+        in: query
+        name: status
+        type: string
+      - description: Search by name or code
+        in: query
+        name: search
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Listar unidades
+      tags:
+      - Admin Units
+    post:
+      consumes:
+      - application/json
+      description: Cria uma nova unidade
+      parameters:
+      - description: Unit data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/units.CreateUnitRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/units.UnitResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Criar unidade
+      tags:
+      - Admin Units
+  /api/v1/admin/units/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deleta uma unidade (soft delete)
+      parameters:
+      - description: Unit ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Deletar unidade
+      tags:
+      - Admin Units
+    get:
+      consumes:
+      - application/json
+      description: Retorna detalhes completos de uma unidade
+      parameters:
+      - description: Unit ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/units.UnitDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Detalhes de uma unidade
+      tags:
+      - Admin Units
+    put:
+      consumes:
+      - application/json
+      description: Atualiza uma unidade existente
+      parameters:
+      - description: Unit ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Unit data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/units.UpdateUnitRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Editar unidade
+      tags:
+      - Admin Units
+  /api/v1/admin/users:
+    get:
+      consumes:
+      - application/json
+      description: Lista todos os usuarios com filtros
+      parameters:
+      - description: Role filter
+        in: query
+        name: role
+        type: string
+      - description: Company ID filter
+        in: query
+        name: company_id
+        type: string
+      - description: Status filter
+        in: query
+        name: status
+        type: string
+      - description: Search by name or email
+        in: query
+        name: search
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Listar usuarios
+      tags:
+      - Admin Users
+    post:
+      consumes:
+      - application/json
+      description: Cria um novo usuario
+      parameters:
+      - description: User data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/users.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/users.UserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Criar usuario
+      tags:
+      - Admin Users
+  /api/v1/admin/users/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deleta um usuario (soft delete)
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Deletar usuario
+      tags:
+      - Admin Users
+    get:
+      consumes:
+      - application/json
+      description: Retorna detalhes completos de um usuario
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/users.UserDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Detalhes de um usuario
+      tags:
+      - Admin Users
+    put:
+      consumes:
+      - application/json
+      description: Atualiza um usuario existente
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: User data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/users.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Editar usuario
+      tags:
+      - Admin Users
+  /api/v1/admin/users/{id}/permissions:
+    put:
+      consumes:
+      - application/json
+      description: Atualiza permissoes e role de um usuario
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Permissions data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/users.UpdatePermissionsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Atualizar permissoes
+      tags:
+      - Admin Users
+  /api/v1/auth/first-access:
+    post:
+      consumes:
+      - application/json
+      description: Processa o primeiro acesso de um usuário, definindo senha e dados
+        pessoais
+      parameters:
+      - description: Dados do primeiro acesso
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.FirstAccessRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/auth.FirstAccessResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Primeiro acesso
+      tags:
+      - auth
+  /api/v1/auth/forgot-password:
+    post:
+      consumes:
+      - application/json
+      description: Envia um email com link para redefinição de senha
+      parameters:
+      - description: Email do usuário
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.ForgotPasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Esqueci minha senha
+      tags:
+      - auth
+  /api/v1/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Autentica um usuário com email e senha
+      parameters:
+      - description: Dados de login
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_auth.LoginResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Login do usuário
+      tags:
+      - auth
+  /api/v1/auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: Realiza o logout do usuário autenticado
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Logout do usuário
+      tags:
+      - auth
+  /api/v1/auth/refresh-token:
+    post:
+      consumes:
+      - application/json
+      description: Gera um novo access token usando o refresh token
+      parameters:
+      - description: Refresh token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/auth.RefreshTokenResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Refresh token
+      tags:
+      - auth
+  /api/v1/auth/reset-password:
+    post:
+      consumes:
+      - application/json
+      description: Redefine a senha do usuário usando o token recebido por email
+      parameters:
+      - description: Token e nova senha
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.ResetPasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Redefinir senha
+      tags:
+      - auth
+  /api/v1/auth/verify-token:
+    post:
+      consumes:
+      - application/json
+      description: Verifica se um token JWT é válido
+      parameters:
+      - description: Token a ser verificado
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.VerifyTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/auth.VerifyTokenResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Verificar token
+      tags:
+      - auth
+  /api/v1/employee/auth/guest:
+    post:
+      consumes:
+      - application/json
+      description: Cria um usuário temporário para acesso como visitante
+      parameters:
+      - description: Guest login data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/auth.GuestLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_employee_auth.LoginResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Login modo visitante
+      tags:
+      - Employee Auth
+  /api/v1/employee/auth/pin:
+    post:
+      consumes:
+      - application/json
+      description: Autentica um colaborador usando email e PIN de 6 dígitos
+      parameters:
+      - description: Login credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/auth.PINLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_employee_auth.LoginResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Login com PIN
+      tags:
+      - Employee Auth
+  /api/v1/employee/change-pin:
+    put:
+      consumes:
+      - application/json
+      description: Altera o PIN de acesso do colaborador autenticado
+      parameters:
+      - description: PIN change data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/profile.ChangePINRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Trocar PIN do colaborador
+      tags:
+      - Employee Profile
+  /api/v1/employee/forgot-pin:
+    post:
+      consumes:
+      - application/json
+      description: Inicia o processo de recuperação de PIN enviando um token por email
+      parameters:
+      - description: Email
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/auth.ForgotPINRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Solicitar reset de PIN
+      tags:
+      - Employee Auth
+  /api/v1/employee/history:
+    get:
+      consumes:
+      - application/json
+      description: Retorna o histórico de tarefas que o colaborador já concluiu
+      parameters:
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Histórico de tarefas concluídas
+      tags:
+      - Employee Tasks
+  /api/v1/employee/profile:
+    get:
+      consumes:
+      - application/json
+      description: Retorna os dados completos do perfil do colaborador autenticado
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_employee_profile.ProfileResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Obter perfil do colaborador
+      tags:
+      - Employee Profile
+    put:
+      consumes:
+      - application/json
+      description: Atualiza os dados do perfil do colaborador autenticado
+      parameters:
+      - description: Profile data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_employee_profile.UpdateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_employee_profile.ProfileResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Atualizar perfil do colaborador
+      tags:
+      - Employee Profile
+  /api/v1/employee/register:
+    post:
+      consumes:
+      - application/json
+      description: Permite que um colaborador se cadastre na plataforma
+      parameters:
+      - description: Registration data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/auth.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_employee_auth.LoginResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Auto-cadastro de colaborador
+      tags:
+      - Employee Auth
+  /api/v1/employee/reset-pin:
+    put:
+      consumes:
+      - application/json
+      description: Redefine o PIN do usuário usando um token válido
+      parameters:
+      - description: Reset PIN data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/auth.ResetPINRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Redefinir PIN
+      tags:
+      - Employee Auth
+  /api/v1/employee/tasks:
+    get:
+      consumes:
+      - application/json
+      description: Retorna lista de tarefas pendentes ou atrasadas do colaborador
+        autenticado
+      parameters:
+      - description: 'Status filter: pending, overdue, all'
+        in: query
+        name: status
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Lista tarefas do colaborador
+      tags:
+      - Employee Tasks
+  /api/v1/employee/tasks/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Retorna os detalhes completos de uma tarefa específica
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_employee_tasks.TaskDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Detalhes de uma tarefa
+      tags:
+      - Employee Tasks
+  /api/v1/employee/tasks/{id}/complete:
+    post:
+      consumes:
+      - application/json
+      description: Marca uma tarefa como concluída pelo colaborador
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Completion data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/tasks.CompleteTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Marcar tarefa como completa
+      tags:
+      - Employee Tasks
+  /api/v1/employee/tasks/{id}/extend:
+    post:
+      consumes:
+      - application/json
+      description: Colaborador solicita extensão de prazo para uma tarefa
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Extension data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/tasks.ExtendTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Solicitar prorrogação de prazo
+      tags:
+      - Employee Tasks
+  /api/v1/employee/tasks/{id}/photos:
+    get:
+      consumes:
+      - application/json
+      description: Retorna todas as fotos enviadas para uma tarefa específica
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_modules_employee_tasks.TaskPhotoResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Lista fotos de uma tarefa
+      tags:
+      - Employee Tasks
+    post:
+      consumes:
+      - application/json
+      description: Faz upload de uma foto em base64 como comprovação da tarefa
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Photo data in base64
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/tasks.UploadPhotoRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_employee_tasks.TaskPhotoResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Upload de foto de tarefa
+      tags:
+      - Employee Tasks
+  /api/v1/employee/units:
+    get:
+      consumes:
+      - application/json
+      description: Retorna lista de unidades ativas para seleção no login
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Lista todas as unidades disponíveis
+      tags:
+      - Employee Auth
+  /api/v1/employee/units/{unitId}/users:
+    get:
+      consumes:
+      - application/json
+      description: Retorna lista de colaboradores ativos de uma unidade específica
+      parameters:
+      - description: Unit ID
+        in: path
+        name: unitId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Lista usuários de uma unidade
+      tags:
+      - Employee Auth
+  /api/v1/employee/verify-pin:
+    post:
+      consumes:
+      - application/json
+      description: Valida se o token de reset é válido antes de permitir a redefinição
+      parameters:
+      - description: Token
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/auth.VerifyPINTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Verificar token de reset de PIN
+      tags:
+      - Employee Auth
+  /api/v1/manager/analytics/completion-rate:
+    get:
+      consumes:
+      - application/json
+      description: Retorna taxa de conclusão ao longo do tempo
+      parameters:
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/analytics.CompletionRateResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Taxa de conclusão
+      tags:
+      - Manager Analytics
+  /api/v1/manager/analytics/delay-trends:
+    get:
+      consumes:
+      - application/json
+      description: Retorna tendências de atrasos ao longo do tempo
+      parameters:
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/analytics.DelayTrendsResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Tendências de atrasos
+      tags:
+      - Manager Analytics
+  /api/v1/manager/analytics/employee-ranking:
+    get:
+      consumes:
+      - application/json
+      description: Retorna ranking de colaboradores por performance
+      parameters:
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/analytics.EmployeeRankingResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Ranking de colaboradores
+      tags:
+      - Manager Analytics
+  /api/v1/manager/analytics/overview:
+    get:
+      consumes:
+      - application/json
+      description: Retorna overview geral de analytics
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_manager_analytics.OverviewResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Overview geral
+      tags:
+      - Manager Analytics
+  /api/v1/manager/calendar/tasks:
+    get:
+      consumes:
+      - application/json
+      description: Retorna tarefas organizadas por data para o calendário
+      parameters:
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      - description: Unit ID filter
+        in: query
+        name: unit_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/calendar.CalendarDayResponse'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Tarefas agrupadas por data
+      tags:
+      - Manager Calendar
+  /api/v1/manager/change-password:
+    put:
+      consumes:
+      - application/json
+      description: Troca senha do gestor autenticado
+      parameters:
+      - description: Password data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/profile.ChangePasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Trocar senha
+      tags:
+      - Manager Profile
+  /api/v1/manager/dashboard/stats:
+    get:
+      consumes:
+      - application/json
+      description: Retorna estatísticas completas do dashboard do gestor
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dashboard.StatsResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Estatísticas do dashboard
+      tags:
+      - Manager Dashboard
+  /api/v1/manager/notifications:
+    get:
+      consumes:
+      - application/json
+      description: Retorna lista de notificações do gestor
+      parameters:
+      - description: Type filter
+        in: query
+        name: type
+        type: string
+      - description: Read filter (true/false/all)
+        in: query
+        name: is_read
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Lista notificações
+      tags:
+      - Manager Notifications
+  /api/v1/manager/notifications/{id}/read:
+    put:
+      consumes:
+      - application/json
+      description: Marca uma notificação como lida
+      parameters:
+      - description: Notification ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Marcar como lida
+      tags:
+      - Manager Notifications
+  /api/v1/manager/notifications/read-all:
+    put:
+      consumes:
+      - application/json
+      description: Marca todas as notificações como lidas
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Marcar todas como lidas
+      tags:
+      - Manager Notifications
+  /api/v1/manager/profile:
+    get:
+      consumes:
+      - application/json
+      description: Retorna perfil do gestor autenticado
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_manager_profile.ProfileResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Obter perfil
+      tags:
+      - Manager Profile
+    put:
+      consumes:
+      - application/json
+      description: Atualiza perfil do gestor autenticado
+      parameters:
+      - description: Profile data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_modules_manager_profile.UpdateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Atualizar perfil
+      tags:
+      - Manager Profile
+  /api/v1/manager/reports/compliance:
+    get:
+      consumes:
+      - application/json
+      description: Gera relatório de compliance de tarefas
+      parameters:
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/reports.ComplianceReportResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Relatório de compliance
+      tags:
+      - Manager Reports
+  /api/v1/manager/reports/export:
+    post:
+      consumes:
+      - application/json
+      description: Exporta relatório em PDF ou Excel
+      parameters:
+      - description: Export parameters
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/reports.ExportRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/reports.ExportResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Exportar relatório
+      tags:
+      - Manager Reports
+  /api/v1/manager/reports/tasks:
+    get:
+      consumes:
+      - application/json
+      description: Gera relatório detalhado de tarefas
+      parameters:
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      - description: Unit ID filter
+        in: query
+        name: unit_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/reports.TasksReportResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Relatório de tarefas
+      tags:
+      - Manager Reports
+  /api/v1/manager/settings:
+    get:
+      consumes:
+      - application/json
+      description: Retorna configurações do gestor
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/profile.SettingsResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Obter configurações
+      tags:
+      - Manager Settings
+    put:
+      consumes:
+      - application/json
+      description: Atualiza configurações do gestor
+      parameters:
+      - description: Settings data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/profile.UpdateSettingsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Atualizar configurações
+      tags:
+      - Manager Settings
+  /api/v1/manager/tasks:
+    get:
+      consumes:
+      - application/json
+      description: Retorna lista de tarefas com filtros
+      parameters:
+      - description: Status filter
+        in: query
+        name: status
+        type: string
+      - description: Unit ID
+        in: query
+        name: unit_id
+        type: string
+      - description: Priority
+        in: query
+        name: priority
+        type: string
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Lista tarefas
+      tags:
+      - Manager Tasks
+    post:
+      consumes:
+      - application/json
+      description: Cria uma nova tarefa
+      parameters:
+      - description: Task data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/tasks.CreateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_manager_tasks.TaskResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Criar nova tarefa
+      tags:
+      - Manager Tasks
+  /api/v1/manager/tasks/:id/extension:
+    put:
+      consumes:
+      - application/json
+      description: Aprova ou rejeita solicitação de prorrogação
+      parameters:
+      - description: Execution ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Review data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/tasks.ReviewExtensionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Aprovar/rejeitar prorrogação
+      tags:
+      - Manager Tasks
+  /api/v1/manager/tasks/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deleta uma tarefa (soft delete)
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Deletar tarefa
+      tags:
+      - Manager Tasks
+    get:
+      consumes:
+      - application/json
+      description: Retorna os detalhes completos de uma tarefa
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/internal_modules_manager_tasks.TaskDetailResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Detalhes de uma tarefa
+      tags:
+      - Manager Tasks
+    put:
+      consumes:
+      - application/json
+      description: Atualiza uma tarefa existente
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Task data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/tasks.UpdateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Editar tarefa
+      tags:
+      - Manager Tasks
+  /api/v1/manager/tasks/{id}/export:
+    get:
+      consumes:
+      - application/json
+      description: Exporta dados da tarefa (mock por enquanto)
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Exportar dados da tarefa
+      tags:
+      - Manager Tasks
+  /api/v1/manager/tasks/{id}/extensions:
+    get:
+      consumes:
+      - application/json
+      description: Retorna solicitações de prorrogação de uma tarefa
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/tasks.ExtensionRequestResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Listar solicitações de prorrogação
+      tags:
+      - Manager Tasks
+  /api/v1/manager/tasks/{id}/photos:
+    get:
+      consumes:
+      - application/json
+      description: Retorna galeria de fotos de uma tarefa
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/internal_modules_manager_tasks.TaskPhotoResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Galeria de fotos
+      tags:
+      - Manager Tasks
+  /api/v1/manager/tasks/{id}/reminder:
+    post:
+      consumes:
+      - application/json
+      description: Envia lembrete para colaborador sobre a tarefa
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Reminder data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/tasks.SendReminderRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Enviar lembrete
+      tags:
+      - Manager Tasks
+  /api/v1/manager/tasks/{id}/timeline:
+    get:
+      consumes:
+      - application/json
+      description: Retorna timeline de execuções de uma tarefa
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/tasks.TimelineResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Timeline de execuções
+      tags:
+      - Manager Tasks
+  /api/v1/manager/team/{userId}/performance:
+    get:
+      consumes:
+      - application/json
+      description: Retorna métricas de performance de um colaborador
+      parameters:
+      - description: User ID
+        in: path
+        name: userId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/team.PerformanceResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Performance de um colaborador
+      tags:
+      - Manager Team
+  /api/v1/manager/team/{userId}/review:
+    post:
+      consumes:
+      - application/json
+      description: Cria uma avaliação de desempenho para um colaborador
+      parameters:
+      - description: User ID
+        in: path
+        name: userId
+        required: true
+        type: string
+      - description: Review data
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/team.CreateReviewRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/utils.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Criar avaliação de desempenho
+      tags:
+      - Manager Team
+  /api/v1/manager/team/{userId}/tasks:
+    get:
+      consumes:
+      - application/json
+      description: Retorna tarefas atribuídas a um colaborador
+      parameters:
+      - description: User ID
+        in: path
+        name: userId
+        required: true
+        type: string
+      - description: Status filter
+        in: query
+        name: status
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Tarefas de um colaborador
+      tags:
+      - Manager Team
+  /api/v1/manager/team/members:
+    get:
+      consumes:
+      - application/json
+      description: Retorna lista de membros da equipe com métricas
+      parameters:
+      - description: Unit ID filter
+        in: query
+        name: unit_id
+        type: string
+      - description: Role filter
+        in: query
+        name: role
+        type: string
+      - description: Status filter
+        in: query
+        name: status
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginationResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Lista membros da equipe
+      tags:
+      - Manager Team
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and JWT token
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
