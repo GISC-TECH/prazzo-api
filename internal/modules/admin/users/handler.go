@@ -226,3 +226,43 @@ func (h *Handler) UpdatePermissions(c *gin.Context) {
 
 	utils.SendSuccess(c, http.StatusOK, "User permissions updated successfully", nil)
 }
+
+// ResetPassword godoc
+// @Summary Resetar senha do usuario
+// @Description Reseta a senha de um usuario
+// @Tags Admin Users
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param id path string true "User ID"
+// @Param body body ResetPasswordRequest true "New password data"
+// @Success 200 {object} utils.SuccessResponse
+// @Failure 400 {object} utils.ErrorResponse
+// @Failure 404 {object} utils.ErrorResponse
+// @Failure 500 {object} utils.ErrorResponse
+// @Router /api/v1/admin/users/{id}/reset-password [post]
+func (h *Handler) ResetPassword(c *gin.Context) {
+	idStr := c.Param("id")
+	id, err := primitive.ObjectIDFromHex(idStr)
+	if err != nil {
+		utils.SendError(c, http.StatusBadRequest, "Invalid user ID", nil)
+		return
+	}
+
+	var req ResetPasswordRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.SendValidationError(c, err.Error())
+		return
+	}
+
+	if err := h.service.ResetPassword(c.Request.Context(), id, req.NewPassword); err != nil {
+		if err.Error() == "user not found" {
+			utils.SendNotFound(c, "User")
+			return
+		}
+		utils.SendInternalError(c, err)
+		return
+	}
+
+	utils.SendSuccess(c, http.StatusOK, "Password reset successfully", nil)
+}

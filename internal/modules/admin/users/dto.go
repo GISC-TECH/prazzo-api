@@ -68,3 +68,8 @@ type UpdatePermissionsRequest struct {
 	Role        string   `json:"role" binding:"required"`
 	Permissions []string `json:"permissions"`
 }
+
+// ResetPasswordRequest represents request to reset user password
+type ResetPasswordRequest struct {
+	NewPassword string `json:"new_password" binding:"required,min=6"`
+}

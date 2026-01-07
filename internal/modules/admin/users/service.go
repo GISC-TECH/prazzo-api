@@ -2,6 +2,7 @@ package users
 
 import (
 	"context"
+	"prazzo-api/internal/shared/utils"
 
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
@@ -121,4 +122,14 @@ func (s *Service) UpdatePermissions(ctx context.Context, id primitive.ObjectID, 
 // DeleteUser soft deletes a user
 func (s *Service) DeleteUser(ctx context.Context, id primitive.ObjectID) error {
 	return s.repo.DeleteUser(ctx, id)
+}
+
+// ResetPassword resets a user's password
+func (s *Service) ResetPassword(ctx context.Context, id primitive.ObjectID, newPassword string) error {
+	// Hash the new password
+	hashedPassword, err := utils.HashPassword(newPassword)
+	if err != nil {
+		return err
+	}
+	return s.repo.ResetPassword(ctx, id, hashedPassword)
 }

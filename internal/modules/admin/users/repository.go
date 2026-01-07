@@ -292,3 +292,27 @@ type Company struct {
 	ID   primitive.ObjectID `bson:"_id,omitempty"`
 	Name string             `bson:"name"`
 }
+
+// ResetPassword resets a user's password
+func (r *Repository) ResetPassword(ctx context.Context, id primitive.ObjectID, hashedPassword string) error {
+	usersCol := r.db.Collection("users")
+
+	result, err := usersCol.UpdateOne(
+		ctx,
+		bson.M{"_id": id, "deleted_at": nil},
+		bson.M{"$set": bson.M{
+			"password":   hashedPassword,
+			"updated_at": time.Now(),
+		}},
+	)
+
+	if err != nil {
+		return err
+	}
+
+	if result.MatchedCount == 0 {
+		return errors.New("user not found")
+	}
+
+	return nil
+}

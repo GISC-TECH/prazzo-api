@@ -21,5 +21,6 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 		users.PUT("/:id", handler.UpdateUser)
 		users.DELETE("/:id", handler.DeleteUser)
 		users.PUT("/:id/permissions", handler.UpdatePermissions)
+		users.POST("/:id/reset-password", handler.ResetPassword)
 	}
 }
