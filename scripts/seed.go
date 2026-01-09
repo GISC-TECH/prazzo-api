@@ -75,11 +75,15 @@ func main() {
 		Code:      "PIT-01",
 		Email:     "pituba@prazzodemo.com",
 		Phone:     "(71) 3333-4445",
-		Address:   "Av. Paulo VI, 1234",
-		City:      "Salvador",
-		State:     "BA",
-		ZipCode:   "41810-000",
-		Status:    "active",
+		Address: &domain.UnitAddress{
+			Street:       "Av. Paulo VI",
+			Number:       "1234",
+			Neighborhood: "Pituba",
+			City:         "Salvador",
+			State:        "BA",
+			ZipCode:      "41810-000",
+		},
+		Status: "active",
 	}
 
 	unitsCol := db.Collection(unit.CollectionName())
