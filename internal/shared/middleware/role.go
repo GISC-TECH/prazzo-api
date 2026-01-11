@@ -35,17 +35,28 @@ func RoleMiddleware(allowedRoles ...string) gin.HandlerFunc {
 	}
 }
 
-// EmployeeOnly permite apenas employees
+// EmployeeOnly permite employees, managers e gestores
 func EmployeeOnly() gin.HandlerFunc {
-	return RoleMiddleware("employee", "manager", "admin")
+	return RoleMiddleware("employee", "manager", "gestor")
 }
 
-// ManagerOnly permite apenas managers e admins
+// ManagerOnly permite apenas managers e gestores
 func ManagerOnly() gin.HandlerFunc {
-	return RoleMiddleware("manager", "admin")
+	return RoleMiddleware("manager", "gestor")
 }
 
-// AdminOnly permite apenas admins
+// GestorOnly permite apenas gestores (admin da empresa)
+func GestorOnly() gin.HandlerFunc {
+	return RoleMiddleware("gestor")
+}
+
+// AdminOnly é um alias para GestorOnly (retrocompatibilidade)
+// Deprecated: use GestorOnly instead
 func AdminOnly() gin.HandlerFunc {
-	return RoleMiddleware("admin")
+	return GestorOnly()
+}
+
+// SuperAdminOnly permite apenas superadmins (admin SaaS)
+func SuperAdminOnly() gin.HandlerFunc {
+	return RoleMiddleware("superadmin")
 }

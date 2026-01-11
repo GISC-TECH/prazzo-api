@@ -24,7 +24,7 @@ type User struct {
 	PIN string `bson:"pin,omitempty" json:"-"`
 
 	// Role e status
-	Role   string `bson:"role" json:"role"`     // employee, manager, admin
+	Role   string `bson:"role" json:"role"`     // employee, manager, gestor, superadmin
 	Status string `bson:"status" json:"status"` // active, inactive, suspended
 
 	// Relacionamentos (usando ObjectID)
@@ -51,9 +51,15 @@ func (u *User) IsManager() bool {
 	return u.Role == "manager"
 }
 
-// IsAdmin verifica se o usuário é um administrador
+// IsGestor verifica se o usuário é um gestor (admin da empresa)
+func (u *User) IsGestor() bool {
+	return u.Role == "gestor"
+}
+
+// IsAdmin é um alias para IsGestor (retrocompatibilidade)
+// Deprecated: use IsGestor instead
 func (u *User) IsAdmin() bool {
-	return u.Role == "admin"
+	return u.IsGestor()
 }
 
 // IsActive verifica se o usuário está ativo
@@ -64,4 +70,9 @@ func (u *User) IsActive() bool {
 // IsDeleted verifica se o usuário foi deletado (soft delete)
 func (u *User) IsDeleted() bool {
 	return u.DeletedAt != nil
+}
+
+// IsSuperAdmin verifica se o usuário é um super administrador (admin SaaS)
+func (u *User) IsSuperAdmin() bool {
+	return u.Role == "superadmin"
 }

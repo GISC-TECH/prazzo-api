@@ -18,26 +18,42 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
-// RegisterRoutes registers all admin routes
-// All routes require admin role only
+// RegisterRoutes registers all gestor routes (admin da empresa)
+// All routes require gestor role only
 func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
-	// Create admin group with authentication middleware
+	// Create gestor group with authentication middleware
+	gestor := r.Group("/gestor")
+	gestor.Use(middleware.AuthMiddleware())
+	// Note: GestorOnly middleware is applied at submodule level
+
+	// Register all gestor submodules
+	dashboard.RegisterRoutes(gestor, db)   // 1 endpoint
+	companies.RegisterRoutes(gestor, db)   // 5 endpoints
+	users.RegisterRoutes(gestor, db)       // 6 endpoints
+	units.RegisterRoutes(gestor, db)       // 5 endpoints
+	audit.RegisterRoutes(gestor, db)       // 2 endpoints
+	settings.RegisterRoutes(gestor, db)    // 5 endpoints
+	billing.RegisterRoutes(gestor, db)     // 4 endpoints
+	analytics.RegisterRoutes(gestor, db)   // 3 endpoints
+	support.RegisterRoutes(gestor, db)     // 4 endpoints
+	backup.RegisterRoutes(gestor, db)      // 4 endpoints
+	profile.RegisterRoutes(gestor, db)     // 3 endpoints
+
+	// Backwards compatibility: also register on /admin path
+	// TODO: Remove after frontend migration is complete
 	admin := r.Group("/admin")
 	admin.Use(middleware.AuthMiddleware())
-	// Note: AdminOnly middleware is applied at submodule level
-
-	// Register all admin submodules
-	dashboard.RegisterRoutes(admin, db)   // 1 endpoint
-	companies.RegisterRoutes(admin, db)   // 5 endpoints
-	users.RegisterRoutes(admin, db)       // 6 endpoints
-	units.RegisterRoutes(admin, db)       // 5 endpoints
-	audit.RegisterRoutes(admin, db)       // 2 endpoints
-	settings.RegisterRoutes(admin, db)    // 5 endpoints
-	billing.RegisterRoutes(admin, db)     // 4 endpoints
-	analytics.RegisterRoutes(admin, db)   // 3 endpoints
-	support.RegisterRoutes(admin, db)     // 4 endpoints
-	backup.RegisterRoutes(admin, db)      // 4 endpoints
-	profile.RegisterRoutes(admin, db)     // 3 endpoints
+	dashboard.RegisterRoutes(admin, db)
+	companies.RegisterRoutes(admin, db)
+	users.RegisterRoutes(admin, db)
+	units.RegisterRoutes(admin, db)
+	audit.RegisterRoutes(admin, db)
+	settings.RegisterRoutes(admin, db)
+	billing.RegisterRoutes(admin, db)
+	analytics.RegisterRoutes(admin, db)
+	support.RegisterRoutes(admin, db)
+	backup.RegisterRoutes(admin, db)
+	profile.RegisterRoutes(admin, db)
 }
 
 // Total: 39 endpoints implemented
