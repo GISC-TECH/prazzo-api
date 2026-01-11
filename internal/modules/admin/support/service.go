@@ -15,8 +15,8 @@ func NewService(repo *Repository) *Service {
 	return &Service{repo: repo}
 }
 
-func (s *Service) GetTickets(ctx context.Context, query TicketListQuery) ([]TicketResponse, int64, error) {
-	tickets, total, err := s.repo.GetTickets(ctx, query)
+func (s *Service) GetTickets(ctx context.Context, companyID primitive.ObjectID, query TicketListQuery) ([]TicketResponse, int64, error) {
+	tickets, total, err := s.repo.GetTickets(ctx, companyID, query)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -45,8 +45,8 @@ func (s *Service) GetTickets(ctx context.Context, query TicketListQuery) ([]Tick
 	return response, total, nil
 }
 
-func (s *Service) GetTicketDetail(ctx context.Context, id primitive.ObjectID) (*TicketDetailResponse, error) {
-	ticket, err := s.repo.GetTicketByID(ctx, id)
+func (s *Service) GetTicketDetail(ctx context.Context, id primitive.ObjectID, companyID primitive.ObjectID) (*TicketDetailResponse, error) {
+	ticket, err := s.repo.GetTicketByID(ctx, id, companyID)
 	if err != nil {
 		return nil, err
 	}
@@ -71,19 +71,39 @@ func (s *Service) GetTicketDetail(ctx context.Context, id primitive.ObjectID) (*
 	}, nil
 }
 
-func (s *Service) UpdateTicket(ctx context.Context, id primitive.ObjectID, req UpdateTicketRequest) error {
-	return s.repo.UpdateTicket(ctx, id, req)
+func (s *Service) CreateTicket(ctx context.Context, companyID primitive.ObjectID, req CreateTicketRequest) (*CreateTicketResponse, error) {
+	now := time.Now()
+	ticket := &SupportTicket{
+		CompanyID:   companyID,
+		Subject:     req.Subject,
+		Description: req.Description,
+		Status:      "open",
+		Priority:    req.Priority,
+		Replies:     []TicketReply{},
+		CreatedAt:   now,
+		UpdatedAt:   now,
+	}
+
+	if err := s.repo.CreateTicket(ctx, ticket); err != nil {
+		return nil, err
+	}
+
+	return &CreateTicketResponse{ID: ticket.ID.Hex()}, nil
 }
 
-func (s *Service) ReplyTicket(ctx context.Context, id primitive.ObjectID, userID primitive.ObjectID, userName string, req ReplyTicketRequest) error {
+func (s *Service) UpdateTicket(ctx context.Context, id primitive.ObjectID, companyID primitive.ObjectID, req UpdateTicketRequest) error {
+	return s.repo.UpdateTicket(ctx, id, companyID, req)
+}
+
+func (s *Service) ReplyTicket(ctx context.Context, id primitive.ObjectID, companyID primitive.ObjectID, userID primitive.ObjectID, userName string, req ReplyTicketRequest) error {
 	reply := TicketReply{
 		ID:        primitive.NewObjectID().Hex(),
 		UserID:    userID.Hex(),
 		UserName:  userName,
 		Message:   req.Message,
-		IsAdmin:   true,
+		IsAdmin:   false, // Gestor is not superadmin
 		CreatedAt: time.Now(),
 	}
 
-	return s.repo.AddReply(ctx, id, reply)
+	return s.repo.AddReply(ctx, id, companyID, reply)
 }

@@ -31,9 +31,9 @@ type SupportTicket struct {
 	UpdatedAt   time.Time          `bson:"updated_at"`
 }
 
-func (r *Repository) GetTickets(ctx context.Context, query TicketListQuery) ([]SupportTicket, int64, error) {
+func (r *Repository) GetTickets(ctx context.Context, companyID primitive.ObjectID, query TicketListQuery) ([]SupportTicket, int64, error) {
 	ticketsCol := r.db.Collection("support_tickets")
-	filter := bson.M{}
+	filter := bson.M{"company_id": companyID}
 
 	if query.Status != "" {
 		filter["status"] = query.Status
@@ -74,10 +74,10 @@ func (r *Repository) GetTickets(ctx context.Context, query TicketListQuery) ([]S
 	return tickets, total, nil
 }
 
-func (r *Repository) GetTicketByID(ctx context.Context, id primitive.ObjectID) (*SupportTicket, error) {
+func (r *Repository) GetTicketByID(ctx context.Context, id primitive.ObjectID, companyID primitive.ObjectID) (*SupportTicket, error) {
 	ticketsCol := r.db.Collection("support_tickets")
 	var ticket SupportTicket
-	err := ticketsCol.FindOne(ctx, bson.M{"_id": id}).Decode(&ticket)
+	err := ticketsCol.FindOne(ctx, bson.M{"_id": id, "company_id": companyID}).Decode(&ticket)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
 			return nil, errors.New("ticket not found")
@@ -87,7 +87,17 @@ func (r *Repository) GetTicketByID(ctx context.Context, id primitive.ObjectID) (
 	return &ticket, nil
 }
 
-func (r *Repository) UpdateTicket(ctx context.Context, id primitive.ObjectID, req UpdateTicketRequest) error {
+func (r *Repository) CreateTicket(ctx context.Context, ticket *SupportTicket) error {
+	ticketsCol := r.db.Collection("support_tickets")
+	result, err := ticketsCol.InsertOne(ctx, ticket)
+	if err != nil {
+		return err
+	}
+	ticket.ID = result.InsertedID.(primitive.ObjectID)
+	return nil
+}
+
+func (r *Repository) UpdateTicket(ctx context.Context, id primitive.ObjectID, companyID primitive.ObjectID, req UpdateTicketRequest) error {
 	ticketsCol := r.db.Collection("support_tickets")
 	update := bson.M{}
 
@@ -99,7 +109,7 @@ func (r *Repository) UpdateTicket(ctx context.Context, id primitive.ObjectID, re
 	}
 	update["updated_at"] = time.Now()
 
-	result, err := ticketsCol.UpdateOne(ctx, bson.M{"_id": id}, bson.M{"$set": update})
+	result, err := ticketsCol.UpdateOne(ctx, bson.M{"_id": id, "company_id": companyID}, bson.M{"$set": update})
 	if err != nil {
 		return err
 	}
@@ -109,12 +119,12 @@ func (r *Repository) UpdateTicket(ctx context.Context, id primitive.ObjectID, re
 	return nil
 }
 
-func (r *Repository) AddReply(ctx context.Context, id primitive.ObjectID, reply TicketReply) error {
+func (r *Repository) AddReply(ctx context.Context, id primitive.ObjectID, companyID primitive.ObjectID, reply TicketReply) error {
 	ticketsCol := r.db.Collection("support_tickets")
 
 	result, err := ticketsCol.UpdateOne(
 		ctx,
-		bson.M{"_id": id},
+		bson.M{"_id": id, "company_id": companyID},
 		bson.M{
 			"$push": bson.M{"replies": reply},
 			"$set":  bson.M{"updated_at": time.Now()},

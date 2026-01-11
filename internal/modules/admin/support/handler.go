@@ -19,7 +19,7 @@ func NewHandler(service *Service) *Handler {
 
 // GetTickets godoc
 // @Summary Listar tickets de suporte
-// @Description Lista todos os tickets com filtros
+// @Description Lista todos os tickets da empresa com filtros
 // @Tags Admin Support
 // @Accept json
 // @Produce json
@@ -32,13 +32,20 @@ func NewHandler(service *Service) *Handler {
 // @Failure 500 {object} utils.ErrorResponse
 // @Router /api/v1/admin/support/tickets [get]
 func (h *Handler) GetTickets(c *gin.Context) {
+	companyIDStr := middleware.GetCompanyID(c)
+	companyID, err := primitive.ObjectIDFromHex(companyIDStr)
+	if err != nil {
+		utils.SendError(c, http.StatusBadRequest, "Invalid company ID", nil)
+		return
+	}
+
 	var query TicketListQuery
 	if err := c.ShouldBindQuery(&query); err != nil {
 		query.Page = 1
 		query.Limit = 20
 	}
 
-	tickets, total, err := h.service.GetTickets(c.Request.Context(), query)
+	tickets, total, err := h.service.GetTickets(c.Request.Context(), companyID, query)
 	if err != nil {
 		utils.SendInternalError(c, err)
 		return
@@ -47,9 +54,44 @@ func (h *Handler) GetTickets(c *gin.Context) {
 	utils.SendPaginated(c, tickets, query.Page, query.Limit, total)
 }
 
+// CreateTicket godoc
+// @Summary Criar ticket de suporte
+// @Description Cria um novo ticket de suporte para a empresa
+// @Tags Admin Support
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param body body CreateTicketRequest true "Ticket data"
+// @Success 201 {object} utils.SuccessResponse{data=CreateTicketResponse}
+// @Failure 400 {object} utils.ErrorResponse
+// @Failure 500 {object} utils.ErrorResponse
+// @Router /api/v1/admin/support/tickets [post]
+func (h *Handler) CreateTicket(c *gin.Context) {
+	companyIDStr := middleware.GetCompanyID(c)
+	companyID, err := primitive.ObjectIDFromHex(companyIDStr)
+	if err != nil {
+		utils.SendError(c, http.StatusBadRequest, "Invalid company ID", nil)
+		return
+	}
+
+	var req CreateTicketRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.SendValidationError(c, err.Error())
+		return
+	}
+
+	result, err := h.service.CreateTicket(c.Request.Context(), companyID, req)
+	if err != nil {
+		utils.SendInternalError(c, err)
+		return
+	}
+
+	utils.SendSuccess(c, http.StatusCreated, "Ticket created successfully", result)
+}
+
 // GetTicketDetail godoc
 // @Summary Detalhes de um ticket
-// @Description Retorna detalhes completos de um ticket
+// @Description Retorna detalhes completos de um ticket da empresa
 // @Tags Admin Support
 // @Accept json
 // @Produce json
@@ -61,6 +103,13 @@ func (h *Handler) GetTickets(c *gin.Context) {
 // @Failure 500 {object} utils.ErrorResponse
 // @Router /api/v1/admin/support/tickets/{id} [get]
 func (h *Handler) GetTicketDetail(c *gin.Context) {
+	companyIDStr := middleware.GetCompanyID(c)
+	companyID, err := primitive.ObjectIDFromHex(companyIDStr)
+	if err != nil {
+		utils.SendError(c, http.StatusBadRequest, "Invalid company ID", nil)
+		return
+	}
+
 	idStr := c.Param("id")
 	id, err := primitive.ObjectIDFromHex(idStr)
 	if err != nil {
@@ -68,7 +117,7 @@ func (h *Handler) GetTicketDetail(c *gin.Context) {
 		return
 	}
 
-	ticket, err := h.service.GetTicketDetail(c.Request.Context(), id)
+	ticket, err := h.service.GetTicketDetail(c.Request.Context(), id, companyID)
 	if err != nil {
 		if err.Error() == "ticket not found" {
 			utils.SendNotFound(c, "Ticket")
@@ -83,7 +132,7 @@ func (h *Handler) GetTicketDetail(c *gin.Context) {
 
 // UpdateTicket godoc
 // @Summary Atualizar ticket
-// @Description Atualiza status/prioridade de um ticket
+// @Description Atualiza status/prioridade de um ticket da empresa
 // @Tags Admin Support
 // @Accept json
 // @Produce json
@@ -96,6 +145,13 @@ func (h *Handler) GetTicketDetail(c *gin.Context) {
 // @Failure 500 {object} utils.ErrorResponse
 // @Router /api/v1/admin/support/tickets/{id} [put]
 func (h *Handler) UpdateTicket(c *gin.Context) {
+	companyIDStr := middleware.GetCompanyID(c)
+	companyID, err := primitive.ObjectIDFromHex(companyIDStr)
+	if err != nil {
+		utils.SendError(c, http.StatusBadRequest, "Invalid company ID", nil)
+		return
+	}
+
 	idStr := c.Param("id")
 	id, err := primitive.ObjectIDFromHex(idStr)
 	if err != nil {
@@ -109,7 +165,7 @@ func (h *Handler) UpdateTicket(c *gin.Context) {
 		return
 	}
 
-	if err := h.service.UpdateTicket(c.Request.Context(), id, req); err != nil {
+	if err := h.service.UpdateTicket(c.Request.Context(), id, companyID, req); err != nil {
 		if err.Error() == "ticket not found" {
 			utils.SendNotFound(c, "Ticket")
 			return
@@ -123,7 +179,7 @@ func (h *Handler) UpdateTicket(c *gin.Context) {
 
 // ReplyTicket godoc
 // @Summary Responder ticket
-// @Description Adiciona uma resposta ao ticket
+// @Description Adiciona uma resposta ao ticket da empresa
 // @Tags Admin Support
 // @Accept json
 // @Produce json
@@ -136,6 +192,13 @@ func (h *Handler) UpdateTicket(c *gin.Context) {
 // @Failure 500 {object} utils.ErrorResponse
 // @Router /api/v1/admin/support/tickets/{id}/reply [post]
 func (h *Handler) ReplyTicket(c *gin.Context) {
+	companyIDStr := middleware.GetCompanyID(c)
+	companyID, err := primitive.ObjectIDFromHex(companyIDStr)
+	if err != nil {
+		utils.SendError(c, http.StatusBadRequest, "Invalid company ID", nil)
+		return
+	}
+
 	idStr := c.Param("id")
 	id, err := primitive.ObjectIDFromHex(idStr)
 	if err != nil {
@@ -156,10 +219,10 @@ func (h *Handler) ReplyTicket(c *gin.Context) {
 		return
 	}
 
-	// Get admin name (mock for now)
-	userName := "Admin"
+	// Get gestor name (mock for now)
+	userName := "Gestor"
 
-	if err := h.service.ReplyTicket(c.Request.Context(), id, userID, userName, req); err != nil {
+	if err := h.service.ReplyTicket(c.Request.Context(), id, companyID, userID, userName, req); err != nil {
 		if err.Error() == "ticket not found" {
 			utils.SendNotFound(c, "Ticket")
 			return

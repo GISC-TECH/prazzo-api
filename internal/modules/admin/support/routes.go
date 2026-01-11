@@ -16,6 +16,7 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 	support.Use(middleware.AdminOnly())
 	{
 		support.GET("/tickets", handler.GetTickets)
+		support.POST("/tickets", handler.CreateTicket)
 		support.GET("/tickets/:id", handler.GetTicketDetail)
 		support.PUT("/tickets/:id", handler.UpdateTicket)
 		support.POST("/tickets/:id/reply", handler.ReplyTicket)

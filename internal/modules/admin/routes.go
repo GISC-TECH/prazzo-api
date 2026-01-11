@@ -35,7 +35,7 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 	settings.RegisterRoutes(gestor, db)    // 5 endpoints
 	billing.RegisterRoutes(gestor, db)     // 4 endpoints
 	analytics.RegisterRoutes(gestor, db)   // 3 endpoints
-	support.RegisterRoutes(gestor, db)     // 4 endpoints
+	support.RegisterRoutes(gestor, db)     // 5 endpoints
 	backup.RegisterRoutes(gestor, db)      // 4 endpoints
 	profile.RegisterRoutes(gestor, db)     // 3 endpoints
 
@@ -56,7 +56,7 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 	profile.RegisterRoutes(admin, db)
 }
 
-// Total: 39 endpoints implemented
+// Total: 40 endpoints implemented
 // - Dashboard: 1
 // - Companies: 5
 // - Users: 6
@@ -65,5 +65,5 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 // - Settings: 5
 // - Billing: 4
 // - Analytics: 3
-// - Support: 4
+// - Support: 5
 // - Backup: 4

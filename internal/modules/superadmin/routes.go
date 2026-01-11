@@ -5,6 +5,7 @@ import (
 	"prazzo-api/internal/modules/superadmin/billing"
 	"prazzo-api/internal/modules/superadmin/companies"
 	"prazzo-api/internal/modules/superadmin/dashboard"
+	"prazzo-api/internal/modules/superadmin/support"
 	"prazzo-api/internal/modules/superadmin/system"
 	"prazzo-api/internal/modules/superadmin/users"
 	"prazzo-api/internal/shared/middleware"
@@ -27,5 +28,6 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 	users.RegisterRoutes(superadmin, db)     // Manage all users
 	billing.RegisterRoutes(superadmin, db)   // Global billing
 	analytics.RegisterRoutes(superadmin, db) // Multi-tenant analytics
+	support.RegisterRoutes(superadmin, db)   // Global support tickets
 	system.RegisterRoutes(superadmin, db)    // System maintenance
 }

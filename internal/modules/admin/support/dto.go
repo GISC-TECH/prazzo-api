@@ -57,3 +57,15 @@ type UpdateTicketRequest struct {
 type ReplyTicketRequest struct {
 	Message string `json:"message" binding:"required"`
 }
+
+// CreateTicketRequest represents request to create a support ticket
+type CreateTicketRequest struct {
+	Subject     string `json:"subject" binding:"required,min=5,max=200"`
+	Description string `json:"description" binding:"required,min=10,max=2000"`
+	Priority    string `json:"priority" binding:"required,oneof=low medium high urgent"`
+}
+
+// CreateTicketResponse represents response after creating a ticket
+type CreateTicketResponse struct {
+	ID string `json:"id"`
+}
