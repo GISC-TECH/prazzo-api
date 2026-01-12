@@ -1,6 +1,8 @@
 package dashboard
 
 import (
+	"prazzo-api/internal/shared/middleware"
+
 	"github.com/gin-gonic/gin"
 	"go.mongodb.org/mongo-driver/mongo"
 )
@@ -12,8 +14,18 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 
 	dashboard := r.Group("/dashboard")
 	{
-		dashboard.GET("/stats", handler.GetStats)
-		dashboard.GET("/recent-tasks", handler.GetRecentTasks)
-		dashboard.GET("/team-performance", handler.GetTeamPerformance)
+		// Dashboard endpoints with caching (2 min TTL)
+		dashboard.GET("/stats",
+			middleware.CacheMiddleware(middleware.ManagerDashboardCacheConfig()),
+			handler.GetStats,
+		)
+		dashboard.GET("/recent-tasks",
+			middleware.CacheMiddleware(middleware.ManagerDashboardCacheConfig()),
+			handler.GetRecentTasks,
+		)
+		dashboard.GET("/team-performance",
+			middleware.CacheMiddleware(middleware.ManagerDashboardCacheConfig()),
+			handler.GetTeamPerformance,
+		)
 	}
 }

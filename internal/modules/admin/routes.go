@@ -12,6 +12,7 @@ import (
 	"prazzo-api/internal/modules/admin/support"
 	"prazzo-api/internal/modules/admin/units"
 	"prazzo-api/internal/modules/admin/users"
+	"prazzo-api/internal/modules/admin/webhooks"
 	"prazzo-api/internal/shared/middleware"
 
 	"github.com/gin-gonic/gin"
@@ -38,6 +39,7 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 	support.RegisterRoutes(gestor, db)     // 5 endpoints
 	backup.RegisterRoutes(gestor, db)      // 4 endpoints
 	profile.RegisterRoutes(gestor, db)     // 3 endpoints
+	webhooks.RegisterRoutes(gestor, db)    // 12 endpoints (webhooks + api-keys)
 
 	// Backwards compatibility: also register on /admin path
 	// TODO: Remove after frontend migration is complete
@@ -54,9 +56,10 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 	support.RegisterRoutes(admin, db)
 	backup.RegisterRoutes(admin, db)
 	profile.RegisterRoutes(admin, db)
+	webhooks.RegisterRoutes(admin, db)
 }
 
-// Total: 40 endpoints implemented
+// Total: 52 endpoints implemented
 // - Dashboard: 1
 // - Companies: 5
 // - Users: 6
@@ -67,3 +70,6 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 // - Analytics: 3
 // - Support: 5
 // - Backup: 4
+// - Profile: 3
+// - Webhooks: 9 (including events list, test, logs, regenerate-secret)
+// - API Keys: 4 (including permissions list)

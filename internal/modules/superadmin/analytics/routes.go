@@ -1,6 +1,8 @@
 package analytics
 
 import (
+	"prazzo-api/internal/shared/middleware"
+
 	"github.com/gin-gonic/gin"
 	"go.mongodb.org/mongo-driver/mongo"
 )
@@ -12,6 +14,10 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 
 	analytics := r.Group("/analytics")
 	{
-		analytics.GET("/overview", handler.GetAnalyticsOverview)
+		// SuperAdmin analytics with caching (5 min TTL)
+		analytics.GET("/overview",
+			middleware.CacheMiddleware(middleware.SuperAdminAnalyticsCacheConfig()),
+			handler.GetAnalyticsOverview,
+		)
 	}
 }

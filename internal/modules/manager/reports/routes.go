@@ -12,8 +12,19 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 
 	reports := r.Group("/reports")
 	{
+		// Endpoints de dados de relatorio
 		reports.GET("/tasks", handler.GetTasksReport)
 		reports.GET("/compliance", handler.GetComplianceReport)
-		reports.POST("/export", handler.ExportReport)
+
+		// Geracao de relatorios (PDF/Excel)
+		reports.GET("/templates", handler.GetReportTemplates)
+		reports.POST("/generate", handler.GenerateReport)
+		reports.POST("/export", handler.ExportReport) // Legacy
+
+		// Relatorios agendados
+		reports.GET("/schedule", handler.GetScheduledReports)
+		reports.POST("/schedule", handler.CreateScheduledReport)
+		reports.PUT("/schedule/:id", handler.UpdateScheduledReport)
+		reports.DELETE("/schedule/:id", handler.DeleteScheduledReport)
 	}
 }

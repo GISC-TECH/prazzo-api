@@ -1,4 +1,4 @@
-.PHONY: help build run docker-up docker-down docker-logs test clean migrate-up migrate-down
+.PHONY: help build run docker-up docker-down docker-logs test clean migrate-up migrate-down seed seed-reset
 
 # Default target
 .DEFAULT_GOAL := help
@@ -105,3 +105,11 @@ install-tools: ## Install development tools
 	@echo "Installing tools..."
 	@go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
 	@echo "Tools installed!"
+
+seed: ## Seed database with demo data
+	@echo "Seeding database..."
+	@go run scripts/seed.go
+
+seed-reset: ## Reset and seed database (drops all collections first)
+	@echo "Resetting and seeding database..."
+	@go run scripts/seed.go --reset

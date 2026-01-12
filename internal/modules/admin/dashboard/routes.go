@@ -15,6 +15,10 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 	dashboard := r.Group("/dashboard")
 	dashboard.Use(middleware.AdminOnly())
 	{
-		dashboard.GET("/stats", handler.GetStats)
+		// Dashboard stats with caching (2 min TTL)
+		dashboard.GET("/stats",
+			middleware.CacheMiddleware(middleware.AdminDashboardCacheConfig()),
+			handler.GetStats,
+		)
 	}
 }

@@ -1,6 +1,7 @@
 package superadmin
 
 import (
+	"prazzo-api/internal/infrastructure/cache"
 	"prazzo-api/internal/modules/superadmin/analytics"
 	"prazzo-api/internal/modules/superadmin/billing"
 	"prazzo-api/internal/modules/superadmin/companies"
@@ -30,4 +31,5 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 	analytics.RegisterRoutes(superadmin, db) // Multi-tenant analytics
 	support.RegisterRoutes(superadmin, db)   // Global support tickets
 	system.RegisterRoutes(superadmin, db)    // System maintenance
+	cache.RegisterRoutes(superadmin)         // Cache management
 }

@@ -16,12 +16,22 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 	// Todas as rotas de tarefas requerem autenticação
 	tasks := r.Group("", middleware.AuthMiddleware())
 	{
-		tasks.GET("/tasks", handler.GetTasks)
+		// GET endpoints with caching (5 min TTL)
+		tasks.GET("/tasks",
+			middleware.CacheMiddleware(middleware.EmployeeTasksCacheConfig()),
+			handler.GetTasks,
+		)
 		tasks.GET("/tasks/:id", handler.GetTaskDetail)
-		tasks.POST("/tasks/:id/complete", handler.CompleteTask)
-		tasks.POST("/tasks/:id/photos", handler.UploadPhoto)
-		tasks.POST("/tasks/:id/extend", handler.ExtendTask)
 		tasks.GET("/tasks/:id/photos", handler.GetTaskPhotos)
 		tasks.GET("/history", handler.GetTaskHistory)
+
+		// POST endpoints with cache invalidation
+		tasks.POST("/tasks/:id/complete",
+			middleware.InvalidateUserTasksCache(),
+			middleware.InvalidateDashboardsCache(),
+			handler.CompleteTask,
+		)
+		tasks.POST("/tasks/:id/photos", handler.UploadPhoto)
+		tasks.POST("/tasks/:id/extend", handler.ExtendTask)
 	}
 }

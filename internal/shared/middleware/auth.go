@@ -72,3 +72,23 @@ func GetCompanyID(c *gin.Context) string {
 	}
 	return companyID.(string)
 }
+
+// GetUserEmail retorna o email do usuário autenticado
+func GetUserEmail(c *gin.Context) string {
+	email, exists := c.Get("email")
+	if !exists {
+		return ""
+	}
+	return email.(string)
+}
+
+// GetUserName retorna o nome do usuário autenticado
+// Nota: Se o nome nao estiver disponivel no token, retorna o email
+func GetUserName(c *gin.Context) string {
+	name, exists := c.Get("user_name")
+	if exists && name.(string) != "" {
+		return name.(string)
+	}
+	// Fallback para email se nome nao estiver disponivel
+	return GetUserEmail(c)
+}

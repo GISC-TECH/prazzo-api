@@ -15,11 +15,26 @@ func RegisterRoutes(r *gin.RouterGroup, db *mongo.Database) {
 	users := r.Group("/users")
 	users.Use(middleware.AdminOnly())
 	{
+		// GET endpoints
 		users.GET("", handler.GetUsers)
 		users.GET("/:id", handler.GetUserDetail)
-		users.POST("", handler.CreateUser)
-		users.PUT("/:id", handler.UpdateUser)
-		users.DELETE("/:id", handler.DeleteUser)
+
+		// Mutation endpoints with cache invalidation
+		users.POST("",
+			middleware.InvalidateDashboardsCache(),
+			middleware.InvalidateCompanyCache(),
+			handler.CreateUser,
+		)
+		users.PUT("/:id",
+			middleware.InvalidateDashboardsCache(),
+			middleware.InvalidateCompanyCache(),
+			handler.UpdateUser,
+		)
+		users.DELETE("/:id",
+			middleware.InvalidateDashboardsCache(),
+			middleware.InvalidateCompanyCache(),
+			handler.DeleteUser,
+		)
 		users.PUT("/:id/permissions", handler.UpdatePermissions)
 		users.POST("/:id/reset-password", handler.ResetPassword)
 	}

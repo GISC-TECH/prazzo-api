@@ -43,6 +43,7 @@ type MongoConfig struct {
 }
 
 type RedisConfig struct {
+	Enabled  bool
 	Host     string
 	Port     string
 	Password string
@@ -110,6 +111,7 @@ func Load() *Config {
 			MaxPoolSize: getEnvAsUint64("MONGO_MAX_POOL_SIZE", 100),
 		},
 		Redis: RedisConfig{
+			Enabled:  getEnvAsBool("REDIS_ENABLED", false),
 			Host:     getEnv("REDIS_HOST", "localhost"),
 			Port:     getEnv("REDIS_PORT", "6379"),
 			Password: getEnv("REDIS_PASSWORD", ""),

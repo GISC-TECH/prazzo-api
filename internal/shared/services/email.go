@@ -153,6 +153,16 @@ func (s *EmailService) SendWelcomeEmail(to, userName, token string) error {
 	return s.sendHTML(to, subject, body)
 }
 
+// SendHTML envia um email HTML (metodo publico)
+func (s *EmailService) SendHTML(to, subject, body string) error {
+	return s.sendHTML(to, subject, body)
+}
+
+// GetFrontendURL retorna a URL do frontend
+func (s *EmailService) GetFrontendURL() string {
+	return s.appCfg.FrontendURL
+}
+
 // sendHTML envia um email HTML
 func (s *EmailService) sendHTML(to, subject, body string) error {
 	// Se SMTP nao estiver configurado, apenas loga (para desenvolvimento)
